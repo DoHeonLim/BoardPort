@@ -9,7 +9,8 @@
  * 2026.03.12  임도헌   Modified  현재 로그인 히어로/폼 밀도에 맞춰 스켈레톤 구조 정리
  * 2026.03.17  임도헌   Modified  이메일 우선 로그인 흐름과 소셜 하단 배치 기준으로 로딩 순서 재정렬
  * 2026.04.12  임도헌   Moved     파일 경로를 app/(auth)/login/loading.tsx 에서 app/(public)/login/loading.tsx 로 변경 (라우트 그룹 개편)
-*/
+ * 2026.12.12  임도헌   Modified  간편 로그인 버튼 스켈레톤을 카카오 한 개로 조정
+ */
 
 import Skeleton from "@/components/ui/Skeleton";
 
@@ -45,10 +46,7 @@ export default function Loading() {
           </div>
         </div>
 
-        <div className="space-y-3">
-          <Skeleton className="h-12 w-full rounded-xl" />
-          <Skeleton className="h-12 w-full rounded-xl" />
-        </div>
+        <Skeleton className="h-11 w-full rounded-xl sm:h-input-md" />
 
         <div className="flex justify-center pt-1">
           <Skeleton className="h-4 w-32 rounded" />
@@ -57,4 +55,3 @@ export default function Loading() {
     </div>
   );
 }
-

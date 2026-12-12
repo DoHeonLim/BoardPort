@@ -1,6 +1,6 @@
 /**
  * File Name : features/auth/components/SocialLogin.tsx
- * Description : 소셜 로그인 버튼 모음 (Kakao, SMS 등)
+ * Description : 소셜 로그인 버튼 모음 (Kakao)
  * Author : 임도헌
  *
  * History
@@ -23,11 +23,10 @@
  * 2026.05.16  임도헌   Modified  포인터 이벤트 핸들러를 가진 클라이언트 컴포넌트임을 명시
  * 2026.05.18  임도헌   Modified  타깃 사용자 맥락에 맞춰 GitHub 로그인 버튼을 화면에서 제거
  * 2026.08.30  임도헌   Modified  기본 프로필 복귀 경로는 소셜·SMS 시작 주소에서 생략
+ * 2026.12.12  임도헌   Modified  CoolSMS v3 고정 IP 요구로 SMS 로그인 버튼 제거
  */
 "use client";
 
-import Link from "next/link";
-import { ChatBubbleOvalLeftEllipsisIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { preventPointerDownFocus } from "@/lib/preventPointerDownFocus";
 import { buildAuthFlowHref } from "@/features/auth/utils/redirect";
@@ -37,18 +36,10 @@ import { buildAuthFlowHref } from "@/features/auth/utils/redirect";
  *
  * [기능]
  * - callbackUrl을 각 OAuth 시작 라우트에 전달
- * - 카카오, SMS 로그인 진입 버튼 제공
+ * - 카카오 로그인 진입 버튼 제공
  */
 export default function SocialLogin({ callbackUrl }: { callbackUrl?: string }) {
-  const baseButtonClass = cn(
-    "flex h-11 w-full items-center justify-center gap-2.5 sm:h-input-md",
-    "rounded-xl border border-border bg-surface text-primary",
-    "hover:bg-surface-dim active:scale-[0.98] transition-colors motion-safe:transition-transform motion-safe:duration-150",
-    "focus-ring-soft",
-    "text-sm font-medium sm:text-base"
-  );
   const kakaoHref = buildAuthFlowHref("/kakao/start", callbackUrl);
-  const smsHref = buildAuthFlowHref("/sms", callbackUrl);
 
   return (
     <div className="flex w-full flex-col gap-2.5">
@@ -74,20 +65,6 @@ export default function SocialLogin({ callbackUrl }: { callbackUrl?: string }) {
         </svg>
         <span>카카오로 계속하기</span>
       </a>
-
-      {/* SMS 로그인 */}
-      <Link
-        className={cn(
-          baseButtonClass,
-          "bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600",
-          "focus-ring-strong"
-        )}
-        href={smsHref}
-        onPointerDown={preventPointerDownFocus}
-      >
-        <ChatBubbleOvalLeftEllipsisIcon className="size-5" />
-        <span>SMS로 계속하기</span>
-      </Link>
     </div>
   );
 }

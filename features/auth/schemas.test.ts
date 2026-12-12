@@ -7,6 +7,7 @@
  * Date        Author   Status    Description
  * 2026.05.25  임도헌   Created   로그인/회원가입/온보딩/SMS/비밀번호 재설정 입력 검증 회귀 테스트 추가
  * 2026.06.04  임도헌   Modified  확장된 온보딩 유저명 길이 검증 회귀 테스트 추가
+ * 2026.12.12  임도헌   Modified  SMS 스키마 제거에 맞춰 전화번호·인증번호 검증 테스트 제거
  */
 
 import { describe, expect, test } from "vitest";
@@ -19,7 +20,6 @@ import {
   passwordResetSchema,
 } from "@/features/auth/schemas/passwordReset";
 import { createAccountSchema } from "@/features/auth/schemas/register";
-import { phoneSchema, tokenSchema } from "@/features/auth/schemas/sms";
 
 describe("auth schemas", () => {
   test("로그인 이메일은 trim과 소문자 정규화를 적용한다", () => {
@@ -104,14 +104,6 @@ describe("auth schemas", () => {
     });
 
     expect(result.success).toBe(true);
-  });
-
-  test("SMS 전화번호와 인증번호 형식을 검증한다", () => {
-    expect(phoneSchema.safeParse("01012345678").success).toBe(true);
-    expect(phoneSchema.safeParse("02-123-4567").success).toBe(false);
-
-    expect(tokenSchema.parse("123456")).toBe(123456);
-    expect(tokenSchema.safeParse("12345").success).toBe(false);
   });
 
   test("비밀번호 재설정 스키마는 이메일, 토큰, 비밀번호 일치를 검증한다", () => {

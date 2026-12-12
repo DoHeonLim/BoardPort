@@ -158,7 +158,7 @@ Server Component에서 초기 데이터를 준비하고, 클라이언트는 TanS
 | Backend / Data     | Server Actions, Route Handlers, Prisma 7, PostgreSQL, iron-session                                    |
 | Realtime / Media   | Supabase Realtime, Cloudflare Stream, Cloudflare Images                                               |
 | PWA / Notification | Serwist, Web Push API, Service Worker                                                                 |
-| External APIs      | Kakao OAuth, Kakao Maps/Local API, CoolSMS, Resend                                                    |
+| External APIs      | Kakao OAuth, Kakao Maps/Local API, Resend                                                             |
 | Test / Delivery    | Vitest, Playwright, GitHub Actions, Vercel                                                            |
 
 ## Recommended Reading
@@ -217,7 +217,7 @@ npx prisma db seed
 npm run dev
 ```
 
-외부 연동이 필요한 로그인, SMS, 이메일, 지도, 이미지, 방송, 푸시 알림 기능은 해당 서비스의 환경 변수가 설정되어야 정상 동작합니다.
+외부 연동이 필요한 로그인, 이메일, 지도, 이미지, 방송, 푸시 알림 기능은 해당 서비스의 환경 변수가 설정되어야 정상 동작합니다.
 
 ### 주요 명령어
 
@@ -240,7 +240,6 @@ npm run test:e2e
 | Database       | `DATABASE_URL`, `DIRECT_URL`                                                                                                                                                                                                                                             |
 | Supabase       | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLIC_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_REALTIME_SIGNING_KEY_JWK`                                                                                                                                                |
 | OAuth          | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `KAKAO_CLIENT_ID`, `KAKAO_CLIENT_SECRET`, `KAKAO_REDIRECT_URI`                                                                                                                                                               |
-| SMS            | `COOLSMS_API_KEY`, `COOLSMS_API_SECRET`, `COOLSMS_SENDER_NUMBER`                                                                                                                                                                                                         |
 | Email          | `RESEND_API_KEY`                                                                                                                                                                                                                                                         |
 | Cloudflare     | `NEXT_PUBLIC_CLOUDFLARE_ACCOUNT_HASH`, `NEXT_PUBLIC_CLOUDFLARE_STREAM_DOMAIN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_WEBHOOK_SECRET`, `CLOUDFLARE_STREAM_WEBHOOK_SECRET`, `CLOUDFLARE_STREAM_SIGNING_KEY_ID`, `CLOUDFLARE_STREAM_SIGNING_KEY_JWK` |
 | Push           | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`                                                                                                                                                                                                                      |

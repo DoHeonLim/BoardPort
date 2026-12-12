@@ -19,6 +19,7 @@
  * 2026.03.30  임도헌   Modified   게시글 카테고리 라벨 단순화에 맞춰 후기/공략 기준으로 뱃지 조건 주석을 정리
  * 2026.05.26  임도헌   Modified   EARLY_SAILOR 기준일을 2027-01-01 이전 가입으로 조정
  * 2026.08.21  임도헌   Modified   뱃지 알림 발신을 서버 전용 private topic으로 전환
+ * 2026.12.12  임도헌   Modified   인증된 선원 배지 지급 조건을 이메일 인증 완료로 변경
  */
 
 import "server-only";
@@ -434,17 +435,16 @@ export const checkBoardExplorerBadge = async (userId: number) => {
 
 /**
  * [인증된 선원] (VERIFIED_SAILOR)
- * - 조건: 이메일 인증 AND 전화번호 인증 모두 완료
- * - 트리거: 이메일/SMS 인증 완료 시점
+ * - 조건: 이메일 인증 완료
+ * - 트리거: 이메일 인증 완료 시점
  */
 export const checkVerifiedSailorBadge = async (userId: number) => {
   try {
     const u = await db.user.findUnique({
       where: { id: userId },
-      select: { phone: true, email: true, emailVerified: true },
+      select: { email: true, emailVerified: true },
     });
-    // 이메일 필드가 있고 인증되었으며, 전화번호도 있어야 함
-    if (u?.phone && u?.email && u.emailVerified) {
+    if (u?.email && u.emailVerified) {
       await awardBadge(userId, "VERIFIED_SAILOR");
     }
   } catch (e) {

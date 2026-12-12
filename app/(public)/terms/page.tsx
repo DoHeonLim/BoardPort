@@ -6,6 +6,7 @@
  * History
  * Date        Author   Status    Description
  * 2026.07.06  임도헌   Created   공개 접근 가능한 서비스 이용약관 페이지 추가
+ * 2026.12.12  임도헌   Modified  SMS 인증 종료에 맞춰 휴대폰 번호 로그인·SMS 발송 서비스 문구 제거
  */
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -27,9 +28,9 @@ const sections = [
   {
     title: "2. 계정과 이용 자격",
     body: [
-      "이용자는 이메일, 휴대폰 번호, 소셜 로그인 등 서비스가 제공하는 방식으로 계정을 만들거나 로그인할 수 있습니다.",
+      "이용자는 이메일, 소셜 로그인 등 서비스가 제공하는 방식으로 계정을 만들거나 로그인할 수 있습니다.",
       "이용자는 가입 및 서비스 이용 과정에서 정확한 정보를 제공해야 하며, 타인의 계정 또는 인증 수단을 무단으로 사용할 수 없습니다.",
-      "서비스는 보안, 스팸 방지, 운영 정책 위반 대응을 위해 계정 생성, 로그인, SMS 인증 등 일부 요청을 제한할 수 있습니다.",
+      "서비스는 보안, 스팸 방지, 운영 정책 위반 대응을 위해 계정 생성, 로그인, 이메일 인증 등 일부 요청을 제한할 수 있습니다.",
     ],
   },
   {
@@ -60,7 +61,7 @@ const sections = [
     title: "6. 서비스 변경과 중단",
     body: [
       "서비스는 기능 개선, 보안 조치, 장애 대응, 외부 서비스 연동 상태 등에 따라 일부 기능을 변경하거나 중단할 수 있습니다.",
-      "Cloudflare, Supabase, Vercel, SMS/이메일 발송 서비스 등 외부 서비스 장애가 발생하면 일부 기능 이용이 제한될 수 있습니다.",
+      "Cloudflare, Supabase, Vercel, 이메일 발송 서비스 등 외부 서비스 장애가 발생하면 일부 기능 이용이 제한될 수 있습니다.",
     ],
   },
   {
@@ -99,7 +100,7 @@ export default function TermsPage() {
           <div className="space-y-2">
             <h1 className="text-2xl font-bold tracking-tight">이용약관</h1>
             <p className="text-sm leading-relaxed text-muted">
-              시행일: 2026년 7월 6일
+              시행일: 2026년 7월 6일 · 최종 수정일: 2026년 12월 12일
             </p>
           </div>
         </header>

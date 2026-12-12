@@ -9,6 +9,7 @@
  * 2026.03.17  임도헌   Modified  최근 프로필 폼 패널 톤에 맞춰 border-border-subtle 중심 구조로 정리
  * 2026.04.12  임도헌   Moved     파일 경로를 app/(tabs)/profile/edit/loading.tsx 에서 app/(app)/(tabs)/profile/edit/loading.tsx 로 변경 (라우트 그룹 개편)
  * 2026.06.01  임도헌   Modified  모바일 프로필 수정 폼 compact 밀도에 맞춰 스켈레톤 높이 정리
+ * 2026.12.12  임도헌   Modified  SMS 인증 종료에 맞춰 전화번호 인증 패널 스켈레톤 제거
  */
 
 import Skeleton from "@/components/ui/Skeleton";
@@ -41,21 +42,6 @@ export default function Loading() {
           <Skeleton className="h-11 w-full rounded-xl sm:h-input-md" />
         </div>
 
-        {/* 전화번호 인증 패널 */}
-        <div className="mt-2 space-y-3 border-t border-border-subtle pt-4">
-          <Skeleton className="h-5 w-24 rounded" />
-          <div className="rounded-xl border border-border-subtle bg-surface p-3 sm:p-4">
-            <div className="flex gap-2">
-              <Skeleton className="h-11 flex-1 rounded-xl sm:h-input-md" />
-              <Skeleton className="h-11 w-24 rounded-xl sm:h-input-md" />
-            </div>
-            <div className="mt-4 space-y-2">
-              <Skeleton className="h-3 w-48 rounded" />
-              <Skeleton className="h-3 w-40 rounded" />
-            </div>
-          </div>
-        </div>
-
         {/* 액션 버튼 */}
         <div className="mt-4 flex flex-col gap-3">
           <Skeleton className="h-11 w-full rounded-xl sm:h-input-md" />
@@ -68,5 +54,3 @@ export default function Loading() {
     </div>
   );
 }
-
-

@@ -7,6 +7,7 @@
  * Date        Author   Status    Description
  * 2026.01.24  임도헌   Created   상수 정의
  * 2026.03.07  임도헌   Modified  범용 서버 에러 문구를 v1.2 기준으로 구체화
+ * 2026.12.12  임도헌   Modified  PHONE_TAKEN 에러 문구 제거
  */
 
 /**
@@ -18,7 +19,6 @@ export const USER_ERRORS = {
   NOT_FOUND: "사용자를 찾을 수 없습니다.",
   USERNAME_TAKEN: "이미 사용 중인 닉네임입니다.",
   EMAIL_TAKEN: "이미 가입된 이메일입니다.",
-  PHONE_TAKEN: "이미 사용 중인 전화번호입니다.",
   INVALID_INPUT: "입력값이 올바르지 않습니다.",
   PASSWORD_MISMATCH: "비밀번호가 일치하지 않습니다.",
   CURRENT_PASSWORD_WRONG: "현재 비밀번호가 일치하지 않습니다.",

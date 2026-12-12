@@ -87,6 +87,7 @@
  * 2026.08.26  임도헌   Modified  Cloudflare webhook inbox·outbox와 provider 세션 순서 필드 추가
  * 2026.08.26  임도헌   Modified  다시보기 최신·인기 복합 커서 정렬 인덱스 추가
  * 2026.08.28  임도헌   Modified  PostgreSQL 식별자 제한에 맞춘 방송 세션 인덱스 이름 고정
+ * 2026.12.12  임도헌   Modified  SMS 인증 종료로 phone·SMSToken을 기존 데이터 호환용으로 표기
  */
 generator client {
   provider = "prisma-client"
@@ -139,7 +140,7 @@ model User {
   email              String?   @unique // 이메일 (로그인 ID)
   emailVerified      Boolean   @default(false) // 이메일 인증 여부
   password           String? // 비밀번호 (해시값)
-  phone              String?   @unique // 휴대폰 번호 (SMS 인증용)
+  phone              String?   @unique // 기존 SMS 계정의 휴대폰 번호
   kakao_id           String?   @unique // KAKAO 소셜 로그인 ID
   github_id          String?   @unique // GitHub 소셜 로그인 ID
   avatar             String? // 프로필 이미지 URL
@@ -235,7 +236,7 @@ model MediaAsset {
 // Auth & Verification (인증 토큰)
 // -----------------------------------------------------------------------------
 
-/// SMS 인증 번호 저장소
+/// 이전 버전의 SMS 인증 토큰 저장소
 model SMSToken {
   id         Int      @id @default(autoincrement())
   token      String   @unique // 6자리 인증 번호

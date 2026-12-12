@@ -47,7 +47,7 @@ const alwaysAccessibleUrls: IRoutes = {
 const authGuestOnlyUrls: IRoutes = {
   "/": true,
   "/login": true,
-  "/sms": true,
+  "/sms": true, // SMS 로그인 종료 후 기존 링크를 /login으로 보내는 레거시 리다이렉트
   "/create-account": true,
   "/forgot-password": true,
   "/reset-password": true,

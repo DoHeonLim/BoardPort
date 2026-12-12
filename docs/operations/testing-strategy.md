@@ -41,7 +41,7 @@ CI는 `npm run test:coverage`로 `components`, `features`, `lib`, `scripts`의 �
 - Vitest 설정과 npm script 추가
 - React Testing Library·jsdom 기반 컴포넌트 접근성 테스트 환경과 V8 coverage 측정 추가
 - `sanitizeCallbackUrl()` 회귀 테스트
-- 로그인/회원가입/온보딩/SMS/비밀번호 재설정 폼 스키마 회귀 테스트
+- 로그인/회원가입/온보딩/비밀번호 재설정 폼 스키마 회귀 테스트
 - 상품/게시글 폼 스키마 회귀 테스트
 - 상품/게시글 infinite cache의 삭제 항목과 stale cursor 보정 테스트
 - 채팅 약속 제안/수락 전 상태 가드와 거래 참여자 산정 회귀 테스트
@@ -133,7 +133,7 @@ npm run cleanup:e2e
 ## 4. 제외 범위
 
 - 실제 Web Push 전송
-- 실제 Cloudflare, Kakao, CoolSMS, Resend 외부 호출
+- 실제 Cloudflare, Kakao, Resend 외부 호출
 - Cloudflare Direct Upload가 필요한 상품 등록 성공 E2E
 - 실제 운영 DB를 사용하는 E2E 시나리오
 - 모든 브라우저/기기 조합 검증

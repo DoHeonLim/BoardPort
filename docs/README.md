@@ -61,6 +61,7 @@
 - [CI/CD 워크플로우](./operations/ci-cd-workflows.md)
 - [릴리즈·Production smoke·롤백 절차](./operations/release-runbook.md)
 - [프레임워크·의존성 보안 업그레이드 기록](./operations/dependency-security-upgrade.md)
+- [SMS 인증 종료 결정 기록](./operations/sms-auth-retirement.md)
 - [Cloudflare Stream Signed Playback 전환 절차](./operations/stream-signed-playback-runbook.md)
 - [Supabase Realtime Private Channel 전환 절차](./operations/supabase-realtime-private-channels.md)
 
