@@ -13,6 +13,7 @@
  * 2026.05.16  임도헌   Modified  타입 전용 import를 명시해 런타임 의존성 제거
  * 2026.06.27  임도헌   Modified  SMS 인증번호 TTL, 재전송 쿨다운, 인증 IP 제한 상수 추가
  * 2026.08.23  임도헌   Modified  로그인·SMS 검증·메일 요청·PRIVATE 방송 실패 제한 정책 추가
+ * 2026.12.12  임도헌   Modified  SMS 인증 정책값·에러 문구 제거
  */
 
 import type { EmailVerifyState } from "@/features/auth/types";
@@ -43,22 +44,12 @@ export const PASSWORD_RESET_COOLDOWN_MS = 3 * 60 * 1000;
 export const POST_AUTH_BLOCKED_PREFIXES = [
   "/login",
   "/create-account",
-  "/sms",
+  "/sms", // SMS 로그인 종료 후 레거시 리다이렉트 경로
   "/onboarding",
 ] as const;
 
 /** SMS 자동 생성 유저명처럼 보완이 필요한 임시 닉네임 패턴 */
 export const TEMP_USERNAME_REGEX = /^user_[0-9a-f]{8}$/i;
-
-/** SMS 인증 정책값 */
-/** SMS 재전송 쿨다운(초) */
-export const SMS_VERIFY_RESEND_COOLDOWN_SECONDS = 60;
-/** SMS 인증 토큰 유효 시간(ms) */
-export const SMS_VERIFY_TOKEN_TTL_MS = 10 * 60 * 1000;
-/** 같은 IP에서 허용하는 SMS 발송 요청 수 */
-export const SMS_SEND_IP_RATE_LIMIT_MAX = 10;
-/** IP 기준 SMS 발송 요청 제한 시간 창(ms) */
-export const SMS_SEND_IP_RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 
 /** 회원가입 제출 rate limit 정책값 */
 /** IP 기준 회원가입 제출 제한 시간 창(ms) */
@@ -69,10 +60,6 @@ export const SIGNUP_RATE_LIMIT_MAX = 10;
 /** 로그인 실패 제한 정책값 */
 export const LOGIN_FAILURE_RATE_LIMIT_MAX = 5;
 export const LOGIN_FAILURE_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
-
-/** SMS 인증번호 대입 실패 제한 정책값 */
-export const SMS_VERIFY_FAILURE_RATE_LIMIT_MAX = 5;
-export const SMS_VERIFY_FAILURE_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 
 /** PRIVATE 방송 비밀번호 대입 실패 제한 정책값 */
 export const PRIVATE_STREAM_PASSWORD_RATE_LIMIT_MAX = 5;
@@ -97,13 +84,6 @@ export const AUTH_ERRORS = {
   EMAIL_TAKEN: "이미 가입된 이메일입니다.",
   EMAIL_TAKEN_BY_SOCIAL:
     "이미 소셜 로그인으로 가입된 이메일입니다. 기존 소셜 로그인을 이용해주세요.",
-  PHONE_TAKEN: "이미 사용 중인 전화번호입니다.",
-
-  // SMS
-  SMS_SEND_FAILED: "SMS 발송에 실패했습니다. 잠시 후 다시 시도해주세요.",
-  SMS_VERIFY_FAILED: "인증번호가 일치하지 않거나 만료되었습니다.",
-  SMS_RATE_LIMITED: "인증번호를 방금 발송했습니다. 잠시 후 다시 시도해주세요.",
-
   // Signup abuse control
   SIGNUP_RATE_LIMITED: "요청이 많습니다. 잠시 후 다시 시도해주세요.",
   AUTH_RATE_LIMITED: "인증 시도가 너무 많습니다. 잠시 후 다시 시도해주세요.",

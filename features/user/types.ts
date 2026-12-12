@@ -19,6 +19,7 @@
  * 2026.05.17  임도헌   Modified  차단 관리 모달용 차단 유저 요약 타입 추가
  * 2026.06.18  임도헌   Modified  지역 정규화 정책에 맞춰 UserProfile 지역 필드 설명 최신화
  * 2026.09.11  임도헌   Modified  통합 찜 목록 탭·페이지·개수 타입 추가
+ * 2026.12.12  임도헌   Modified  CurrentUserForEdit에서 phone 필드 제거
  */
 
 import type { Role } from "@/generated/prisma/enums";
@@ -151,7 +152,6 @@ export type CurrentUserForEdit = {
   email: string | null;
   avatar: string | null;
   avatarAnimated: boolean;
-  phone: string | null;
   github_id: string | null;
   kakao_id: string | null;
   created_at: Date;

@@ -1,6 +1,6 @@
 /**
  * File Name : app/(public)/sms/page.tsx
- * Description : SMS 로그인 페이지
+ * Description : 종료된 SMS 로그인 경로를 이메일 로그인으로 연결하는 레거시 리다이렉트 페이지
  * Author : 임도헌
  *
  * History
@@ -23,48 +23,23 @@
  * 2026.04.13  임도헌   Modified  인증 공통 셸로 헤더 구조를 통일해 auth 페이지 간 레이아웃 중복을 제거
  * 2026.08.23  임도헌   Modified  Next.js 16 비동기 요청 API와 route config 호환 반영
  * 2026.08.30  임도헌   Modified  기본 프로필 복귀 경로를 이메일 로그인 링크에서 생략
+ * 2026.12.12  임도헌   Modified  CoolSMS v3 고정 IP 요구로 SMS 로그인을 종료하고 /login 리다이렉트로 전환
  */
 
-import Link from "next/link";
-import AuthPageShell from "@/features/auth/components/AuthPageShell";
-import {
-  buildAuthFlowHref,
-  sanitizeCallbackUrl,
-} from "@/features/auth/utils/redirect";
-import SmsForm from "@/features/auth/components/form/SmsForm";
+import { redirect } from "next/navigation";
+import { buildAuthFlowHref } from "@/features/auth/utils/redirect";
 
 /**
- * SMS 로그인 페이지 컴포넌트
+ * 레거시 SMS 로그인 페이지
  *
- * - 휴대폰 번호를 이용한 간편 로그인/회원가입을 지원
- * - callbackUrl을 안전한 내부 경로로 정규화해 인증 완료 후 복귀 경로로 전달
- * - SMS 인증 폼(`SmsForm`)을 렌더링
+ * - SMS 로그인 종료 후 북마크·외부 링크로 들어온 요청을 /login으로 연결
+ * - callbackUrl은 buildAuthFlowHref에서 내부 경로로 정규화해 그대로 전달
  */
-export default async function SMSLoginPage(props: {
-  searchParams?: Promise<{ callbackUrl?: string }>;
+export default async function LegacySmsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ callbackUrl?: string }>;
 }) {
-  const searchParams = await props.searchParams;
-  const callbackUrl = sanitizeCallbackUrl(
-    searchParams?.callbackUrl ?? "/profile"
-  );
-  const loginHref = buildAuthFlowHref("/login", callbackUrl);
-
-  return (
-    <AuthPageShell
-      title="휴대폰 로그인"
-      description="휴대폰 번호로 빠르게 로그인하세요"
-    >
-      <SmsForm callbackUrl={callbackUrl} />
-
-      <div className="mt-6 text-center text-sm text-muted">
-        다른 방법으로 로그인하시겠어요?{" "}
-        <Link
-          href={loginHref}
-          className="focus-ring-soft rounded-md px-1 py-0.5 font-medium text-brand transition-colors hover:underline dark:text-brand-light"
-        >
-          이메일 로그인
-        </Link>
-      </div>
-    </AuthPageShell>
-  );
+  const { callbackUrl } = await searchParams;
+  redirect(buildAuthFlowHref("/login", callbackUrl));
 }

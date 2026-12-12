@@ -8,6 +8,7 @@
  * 2026.05.24  임도헌   Created   메인, 로그인, 오프라인 공개 페이지 진입 smoke 테스트 추가
  * 2026.08.30  임도헌   Modified  기본 프로필 복귀 경로의 인증 화면 쿼리 생략 검증 추가
  * 2026.09.14  임도헌   Modified  로그인·회원가입 화면의 용어 통일 반영
+ * 2026.12.12  임도헌   Modified  SMS 버튼 제거와 /sms 로그인 리다이렉트 검증 반영
  */
 
 import { expect, test } from "@playwright/test";
@@ -63,7 +64,10 @@ test.describe("public smoke", () => {
     ).toHaveAttribute("href", "/kakao/start");
     await expect(
       page.getByRole("link", { name: "SMS로 계속하기" })
-    ).toHaveAttribute("href", "/sms");
+    ).toHaveCount(0);
+
+    await page.goto("/sms?callbackUrl=%2Fchats");
+    await expect(page).toHaveURL(/\/login\?callbackUrl=%2Fchats$/);
 
     await page.goto("/create-account");
     await expect(

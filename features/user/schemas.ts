@@ -10,6 +10,7 @@
  * 2026.03.12  임도헌   Modified  프로필 이미지 애니메이션 메타 저장용 avatarAnimated 필드 추가
  * 2026.03.21  임도헌   Modified  방송국 소개 전용 channelDescriptionSchema 추가
  * 2026.06.04  임도헌   Modified  프로필 유저명 최대 길이를 인증 스키마와 공용 상수로 통일
+ * 2026.12.12  임도헌   Modified  프로필 수정 스키마에서 전화번호 검증 제거
  */
 
 import { z } from "zod";
@@ -32,7 +33,6 @@ import {
 export type ProfileEditSchemaOptions = {
   needsEmailSetup: boolean;
   needsPasswordSetup: boolean;
-  hasVerifiedPhone: boolean;
 };
 
 /**
@@ -43,7 +43,6 @@ export type ProfileEditSchemaOptions = {
 export const profileEditSchema = ({
   needsEmailSetup,
   needsPasswordSetup,
-  hasVerifiedPhone,
 }: ProfileEditSchemaOptions) =>
   z
     .object({
@@ -63,29 +62,12 @@ export const profileEditSchema = ({
 
       avatarAnimated: z.boolean().optional().default(false),
 
-      phone: normalizeNullableString().refine(
-        (phone) =>
-          !phone ||
-          (validator.isMobilePhone(phone, "ko-KR") &&
-            /^[0-9]{11}$/.test(phone)),
-        { message: "전화번호는 11자리 숫자여야 합니다." }
-      ),
-
       password: normalizeNullableString(),
 
       confirmPassword: normalizeNullableString(),
     })
     .superRefine((data, ctx) => {
-      const { email, phone, password, confirmPassword } = data;
-
-      // 이미 인증된 전화번호는 삭제 불가
-      if (hasVerifiedPhone && !phone) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "SMS 인증된 전화번호는 삭제할 수 없습니다.",
-          path: ["phone"],
-        });
-      }
+      const { email, password, confirmPassword } = data;
 
       // 이메일 설정 필요 시 필수 검증
       if (needsEmailSetup) {

@@ -50,7 +50,7 @@ export const RECORDINGS_PAGE_TAKE = 8;
 export const PUBLIC_ONLY_URLS = [
   "/",
   "/login",
-  "/sms",
+  "/sms", // SMS 로그인 종료 후 레거시 리다이렉트 경로
   "/create-account",
   "/forgot-password",
   "/reset-password",

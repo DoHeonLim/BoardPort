@@ -45,6 +45,7 @@
  * 2026.08.28  임도헌   Modified  아바타 적용·크롭 완료 함수 JSDoc 보강
  * 2026.09.06  임도헌   Modified  아바타 파일 선택과 드롭 검증 통합 및 키보드 진입 보강
  * 2026.09.13  임도헌   Modified  저장 진행 표시와 필드 구독 방식 정리
+ * 2026.12.12  임도헌   Modified  SMS 인증 종료에 맞춰 전화번호 인증 UI 제거
  */
 "use client";
 
@@ -59,10 +60,6 @@ import {
   USERNAME_MAX_LENGTH,
 } from "@/lib/constants";
 import {
-  sendProfilePhoneTokenAction,
-  verifyProfilePhoneTokenAction,
-} from "@/features/user/actions/phone";
-import {
   profileEditSchema,
   type ProfileEditDTO,
 } from "@/features/user/schemas";
@@ -76,7 +73,6 @@ import { PhotoIcon } from "@heroicons/react/24/solid";
 import {
   UserIcon,
   EnvelopeIcon,
-  PhoneIcon,
   LockClosedIcon,
   KeyIcon,
 } from "@heroicons/react/24/outline";
@@ -111,9 +107,8 @@ interface ProfileEditFormProps {
  * [기능]
  * 1. 기본 정보 수정: 닉네임, 아바타, 이메일(최초설정), 비밀번호(최초설정)
  * 2. 아바타 관리: 크롭/확대/위치 조정, 업로드(Cloudflare), 미리보기, 삭제
- * 3. 전화번호 인증: 인증번호 발송/검증 프로세스 내장 (수정 시 인증 필수)
- * 4. FormErrorSummary, applyFieldErrors, focusFirstFieldError 기반 검증 UX 적용
- * 5. 서버 액션 연동: 클라이언트 내부에서 프로필 업데이트 액션 호출
+ * 3. FormErrorSummary, applyFieldErrors, focusFirstFieldError 기반 검증 UX 적용
+ * 4. 서버 액션 연동: 클라이언트 내부에서 프로필 업데이트 액션 호출
  */
 export default function ProfileEditForm({
   user,
@@ -132,28 +127,17 @@ export default function ProfileEditForm({
   const [pendingImageName, setPendingImageName] = useState("avatar");
   const [applyingCrop, setApplyingCrop] = useState(false);
 
-  // Phone Verification State
-  const [phoneVerificationSent, setPhoneVerificationSent] = useState(false);
-  const [phoneVerified, setPhoneVerified] = useState(!!user.phone);
-  const [phoneToken, setPhoneToken] = useState("");
-  const [phoneVerificationError, setPhoneVerificationError] = useState("");
-
-  // "현재 기준(원본)" phone: 인증 성공 시 즉시 갱신해서 가드 안정화
-  const [originalPhone, setOriginalPhone] = useState((user.phone || "").trim());
-
   const [submitting, setSubmitting] = useState(false);
   const [avatarConfirmOpen, setAvatarConfirmOpen] = useState(false);
 
   // --- Schema ---
-  // 소셜 가입 보완 항목과 전화번호 인증 상태에 따라 검증 스키마를 재구성
   const schema = useMemo(
     () =>
       profileEditSchema({
         needsEmailSetup: user.needsEmailSetup,
         needsPasswordSetup: user.needsPasswordSetup,
-        hasVerifiedPhone: !!originalPhone,
       }),
-    [user.needsEmailSetup, user.needsPasswordSetup, originalPhone]
+    [user.needsEmailSetup, user.needsPasswordSetup]
   );
 
   const {
@@ -171,7 +155,6 @@ export default function ProfileEditForm({
     defaultValues: {
       username: user.username,
       email: user.email ?? "",
-      phone: (user.phone ?? "").trim(),
       avatar: user.avatar,
       avatarAnimated: user.avatarAnimated ?? false,
       password: null,
@@ -181,26 +164,11 @@ export default function ProfileEditForm({
     reValidateMode: "onChange",
   });
 
-  const phoneValue = useWatch({ control, name: "phone" });
-  const normalizedPhone = (phoneValue || "").trim();
   const avatarValue = useWatch({ control, name: "avatar" });
   // 기존 아바타, 새 미리보기, 폼 값을 함께 보고 삭제 버튼 노출 여부를 결정
   const hasAnyAvatar = !!currentPhoto || preview !== "" || !!avatarValue;
 
   // --- Effects ---
-
-  // 전화번호 변경 감지: 수정 시 인증 해제
-  useEffect(() => {
-    if (normalizedPhone === originalPhone) {
-      setPhoneVerified(!!originalPhone);
-      setPhoneVerificationSent(false);
-      setPhoneToken("");
-      setPhoneVerificationError("");
-      return;
-    }
-    setPhoneVerified(false);
-    setPhoneVerificationSent(false);
-  }, [normalizedPhone, originalPhone]);
 
   // Blob URL 정리
   useEffect(() => {
@@ -364,12 +332,9 @@ export default function ProfileEditForm({
   };
 
   const resetForm = () => {
-    // RHF 값과 미리보기/업로드/전화번호 인증 파생 상태를 함께 원복
-    const basePhone = originalPhone;
     rhfReset({
       username: user.username,
       email: user.email ?? "",
-      phone: basePhone,
       avatar: user.avatar,
       avatarAnimated: user.avatarAnimated ?? false,
       password: null,
@@ -384,69 +349,7 @@ export default function ProfileEditForm({
     setValue("avatarAnimated", user.avatarAnimated ?? false);
     if (fileInputRef.current) fileInputRef.current.value = "";
 
-    setPhoneVerificationSent(false);
-    setPhoneToken("");
-    setPhoneVerificationError("");
-    setPhoneVerified(!!basePhone);
     setAvatarConfirmOpen(false);
-  };
-
-  const handleSendVerification = async () => {
-    const normalized = (phoneValue || "").trim();
-    if (!normalized) {
-      setPhoneVerificationError("전화번호를 입력해주세요.");
-      return;
-    }
-    try {
-      const form = new FormData();
-      form.append("phone", normalized);
-      const res = await sendProfilePhoneTokenAction(form);
-      if (res.success) {
-        setPhoneVerificationSent(true);
-        setPhoneVerificationError("");
-        toast.info("인증번호가 발송되었습니다.");
-      } else {
-        setPhoneVerificationError(
-          res.error || "인증 코드 전송에 실패했습니다."
-        );
-      }
-    } catch {
-      setPhoneVerificationError("인증 코드 전송 중 오류가 발생했습니다.");
-    }
-  };
-
-  const handleVerifyToken = async () => {
-    if (!phoneToken) {
-      setPhoneVerificationError("인증 코드를 입력해주세요.");
-      return;
-    }
-    const normalized = (phoneValue || "").trim();
-    if (!normalized) {
-      setPhoneVerificationError("전화번호를 입력해주세요.");
-      return;
-    }
-    try {
-      const form = new FormData();
-      form.append("phone", normalized);
-      form.append("token", phoneToken);
-      const res = await verifyProfilePhoneTokenAction(form);
-      if (res.success) {
-        setPhoneVerified(true);
-        setPhoneVerificationSent(false);
-        setPhoneToken("");
-        setPhoneVerificationError("");
-        setOriginalPhone(normalized); // 인증 성공 시 원본 갱신
-        setValue("phone", normalized, {
-          shouldValidate: true,
-          shouldDirty: false,
-        });
-        toast.success("전화번호 인증 완료!");
-      } else {
-        setPhoneVerificationError(res.error || "인증에 실패했습니다.");
-      }
-    } catch {
-      setPhoneVerificationError("인증 중 오류가 발생했습니다.");
-    }
   };
 
   // 폼 제출 핸들러 (유효성 검사 및 서버 액션 호출)
@@ -455,17 +358,7 @@ export default function ProfileEditForm({
     setSubmitting(true);
 
     try {
-      // 1. 전화번호 인증 여부 확인 (변경 시 필수)
-      const normalized = (data.phone || "").trim();
-      if (normalized && normalized !== originalPhone && !phoneVerified) {
-        setError("phone", {
-          type: "manual",
-          message: "전화번호 인증이 필요합니다.",
-        });
-        return;
-      }
-
-      // 2. 아바타 이미지 업로드 (File이 있으면 Cloudflare로 전송)
+      // 1. 아바타 이미지 업로드 (File이 있으면 Cloudflare로 전송)
       if (file && !uploadUrl) {
         setError("avatar", {
           type: "manual",
@@ -494,7 +387,7 @@ export default function ProfileEditForm({
           : false;
       }
 
-      // 3. 서버 액션 호출 (FormData 구성)
+      // 2. 서버 액션 호출 (FormData 구성)
       const fd = new FormData();
       fd.append("username", data.username);
       if (user.needsEmailSetup) fd.append("email", data.email ?? "");
@@ -555,7 +448,6 @@ export default function ProfileEditForm({
   };
   // 소셜 가입처럼 이메일 또는 비밀번호가 비어 있는 계정의 보완 안내
   const showSetupNotice = user.needsEmailSetup || user.needsPasswordSetup;
-  const phoneReg = register("phone");
 
   return (
     <div className="layout-container pt-page-y pb-24 px-page-x bg-background">
@@ -716,91 +608,6 @@ export default function ProfileEditForm({
             />
           </div>
         )}
-
-        {/* 전화번호 인증 */}
-        <div className="space-y-3 border-t border-border-subtle pt-3">
-          <label htmlFor="phone" className="text-sm font-medium text-primary">
-            전화번호 (선택)
-          </label>
-
-          <div className="space-y-3 rounded-xl border border-border-subtle bg-surface p-3.5 shadow-sm sm:p-4">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
-              <div className="flex-1">
-                <Input
-                  id="phone"
-                  type="tel"
-                  inputMode="numeric"
-                  placeholder="01012345678"
-                  className="bg-transparent"
-                  density="compact"
-                  {...phoneReg}
-                  errors={[errors.phone?.message ?? ""]}
-                  icon={<PhoneIcon className="size-5" />}
-                  onChange={(e) => {
-                    phoneReg.onChange(e);
-                  }}
-                  onBlur={(e) => {
-                    phoneReg.onBlur(e);
-                    // 삭제 방지: 인증된 번호를 지우려 하면 원복
-                    const v = e.target.value.trim();
-                    if (!!originalPhone && v === "") {
-                      setValue("phone", originalPhone);
-                      toast.error("인증된 번호는 삭제할 수 없습니다.");
-                    }
-                  }}
-                />
-              </div>
-              {normalizedPhone &&
-                normalizedPhone !== originalPhone &&
-                !phoneVerified && (
-                  <button
-                    type="button"
-                    onClick={handleSendVerification}
-                    disabled={submitting}
-                    className="focus-ring-strong h-11 w-full whitespace-nowrap rounded-xl bg-brand px-4 text-xs font-medium text-white shadow-sm transition-colors hover:bg-brand-dark disabled:opacity-50 sm:h-input-md sm:w-auto dark:bg-brand dark:text-white dark:hover:bg-brand-dark"
-                  >
-                    인증 요청
-                  </button>
-                )}
-            </div>
-
-            {phoneVerificationSent && !phoneVerified && (
-              <div className="flex flex-col gap-2 sm:flex-row">
-                <Input
-                  label="전화번호 인증번호"
-                  hideLabel
-                  placeholder="인증번호 6자리 입력"
-                  value={phoneToken}
-                  onChange={(e) => setPhoneToken(e.target.value)}
-                  errors={[phoneVerificationError]}
-                  inputMode="numeric"
-                  maxLength={6}
-                  className="text-center tracking-widest"
-                  density="compact"
-                />
-                <button
-                  type="button"
-                  onClick={handleVerifyToken}
-                  disabled={submitting}
-                  className="focus-ring-strong h-11 w-full whitespace-nowrap rounded-xl bg-brand px-4 text-xs font-medium text-white shadow-sm transition-colors hover:bg-brand-dark sm:h-input-md sm:w-auto dark:bg-brand dark:text-white dark:hover:bg-brand-dark"
-                >
-                  확인
-                </button>
-              </div>
-            )}
-
-            {phoneVerified && (
-              <div className="flex items-center gap-2 rounded-lg bg-brand/10 p-2 text-sm font-medium text-brand dark:bg-brand-light/10 dark:text-brand-light">
-                <span>✓ 인증되었습니다.</span>
-              </div>
-            )}
-
-            <div className="text-xs text-muted leading-relaxed">
-              * 전화번호 변경은 인증 완료 시 즉시 저장
-              <br />* 이미 인증된 번호는 삭제할 수 없습니다.
-            </div>
-          </div>
-        </div>
 
         {/* 액션 버튼 */}
         <div className="mt-2 flex flex-col gap-3">

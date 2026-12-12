@@ -8,14 +8,13 @@
  * 2026.06.27  임도헌   Created   회원가입 IP hash 기반 단기 제출 제한 테스트 추가
  * 2026.06.27  임도헌   Modified  advisory lock 기반 원자적 기록 테스트 보강
  * 2026.08.23  임도헌   Modified  로그인 다중 bucket과 성공 초기화 검증 추가
+ * 2026.12.12  임도헌   Modified  SMS 발송 IP 제한 테스트 제거
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   SIGNUP_RATE_LIMIT_MAX,
   SIGNUP_RATE_LIMIT_WINDOW_MS,
-  SMS_SEND_IP_RATE_LIMIT_MAX,
-  SMS_SEND_IP_RATE_LIMIT_WINDOW_MS,
 } from "@/features/auth/constants";
 
 const mocks = vi.hoisted(() => ({
@@ -82,8 +81,9 @@ describe("auth rate limit service", () => {
         created_at: new Date("2026-06-27T00:00:00.000Z"),
       },
     });
-    expect(mocks.db.authRateLimitEvent.create.mock.calls[0][0].data.keyHash).not
-      .toBe("203.0.113.10");
+    expect(
+      mocks.db.authRateLimitEvent.create.mock.calls[0][0].data.keyHash
+    ).not.toBe("203.0.113.10");
   });
 
   it("회원가입 제출 제한을 초과하면 기록을 추가하지 않고 대기 시간을 반환한다", async () => {
@@ -107,33 +107,6 @@ describe("auth rate limit service", () => {
         (oldest.getTime() +
           SIGNUP_RATE_LIMIT_WINDOW_MS -
           new Date("2026-06-27T00:09:00.000Z").getTime()) /
-          1000
-      ),
-    });
-    expect(mocks.db.authRateLimitEvent.create).not.toHaveBeenCalled();
-  });
-
-  it("SMS 발송 IP 제한을 초과하면 기록을 추가하지 않고 대기 시간을 반환한다", async () => {
-    const { checkAndRecordSmsSendAttemptByIp } = await import("./rateLimit");
-    const oldest = new Date("2026-06-27T00:10:00.000Z");
-
-    mocks.db.authRateLimitEvent.findMany.mockResolvedValue(
-      Array.from({ length: SMS_SEND_IP_RATE_LIMIT_MAX }, (_, index) => ({
-        created_at: new Date(oldest.getTime() + index * 1000),
-      }))
-    );
-
-    const result = await checkAndRecordSmsSendAttemptByIp(
-      "203.0.113.10",
-      new Date("2026-06-27T00:55:00.000Z")
-    );
-
-    expect(result).toEqual({
-      allowed: false,
-      retryAfterSeconds: Math.ceil(
-        (oldest.getTime() +
-          SMS_SEND_IP_RATE_LIMIT_WINDOW_MS -
-          new Date("2026-06-27T00:55:00.000Z").getTime()) /
           1000
       ),
     });

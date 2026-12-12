@@ -53,9 +53,6 @@ jobs:
       KAKAO_REDIRECT_URI: http://127.0.0.1:3000/kakao/callback
       GITHUB_CLIENT_ID: ci-github-client-id
       GITHUB_CLIENT_SECRET: ci-github-client-secret
-      COOLSMS_API_KEY: ci-coolsms-api-key
-      COOLSMS_API_SECRET: ci-coolsms-api-secret
-      COOLSMS_SENDER_NUMBER: "01000000000"
       RESEND_API_KEY: re_ci_placeholder
       NEXT_PUBLIC_CLOUDFLARE_ACCOUNT_HASH: ${{ secrets.E2E_NEXT_PUBLIC_CLOUDFLARE_ACCOUNT_HASH }}
       NEXT_PUBLIC_CLOUDFLARE_STREAM_DOMAIN: ${{ secrets.E2E_NEXT_PUBLIC_CLOUDFLARE_STREAM_DOMAIN }}

@@ -19,6 +19,7 @@
  * 2026.03.21  임도헌   Modified   방송국 소개 수정 전용 updateChannelDescriptionService 추가
  * 2026.08.22  임도헌   Modified   프로필 이미지 교체 시 MediaAsset 소유권 검증과 이전 자산 정리 추가
  * 2026.08.23  임도헌   Modified   비밀번호 설정·변경 시 sessionVersion 증가
+ * 2026.12.12  임도헌   Modified   프로필 수정 조회 결과에서 전화번호 제거
  */
 
 import "server-only";
@@ -72,7 +73,6 @@ export async function getCurrentUserForEdit(
     email: user.email,
     avatar: user.avatar,
     avatarAnimated: user.avatarAnimated,
-    phone: user.phone,
     github_id: user.github_id,
     kakao_id: user.kakao_id,
     created_at: user.created_at,

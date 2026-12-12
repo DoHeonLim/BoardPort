@@ -25,7 +25,7 @@ git diff --check
 - `DATABASE_URL`, `DIRECT_URL`
 - `SUPABASE_SECRET_KEY`, `SUPABASE_REALTIME_SIGNING_KEY_JWK`
 - `CLOUDFLARE_API_TOKEN`, webhook secrets, Stream signing private JWK
-- OAuth client secrets, SMS·메일 API secrets, VAPID private key
+- OAuth client secrets, 메일 API secrets, VAPID private key
 
 `NEXT_PUBLIC_` 접두사가 있는 값은 브라우저 번들에 노출될 수 있으므로 private key나 secret을 넣지 않습니다. DB 연결과 Pool 설정은 [`database-deployment-runbook.md`](./database-deployment-runbook.md)를 따릅니다.
 

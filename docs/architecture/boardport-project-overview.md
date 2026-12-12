@@ -42,7 +42,7 @@ BoardPort는 이 문제를 **거래 → 소통 → 약속 → 플레이 공유 �
 
 ### Auth & User
 
-- Kakao OAuth, SMS 로그인, 이메일 기반 비밀번호 재설정
+- Kakao OAuth, 이메일 로그인, 이메일 기반 비밀번호 재설정
 - 로그인 후 1회 온보딩으로 닉네임, 지역, 이메일 보완
 - 팔로우, 차단, 활동 뱃지, 프로필 수정
 - 프로필에서 최근 작성 게시글을 확인하고 전체 작성글 목록으로 이동
@@ -117,7 +117,7 @@ Browser / PWA
   -> Prisma / PostgreSQL
   -> Supabase Realtime
   -> Cloudflare Stream / Images
-  -> Kakao / CoolSMS / Resend / Web Push
+  -> Kakao / Resend / Web Push
 ```
 
 ### 라우팅 구조

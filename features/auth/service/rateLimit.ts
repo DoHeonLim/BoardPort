@@ -10,6 +10,7 @@
  * 2026.06.27  임도헌   Modified  kind/keyHash 단위 transaction advisory lock 적용
  * 2026.06.29  임도헌   Modified  stale event cleanup을 advisory lock transaction 밖으로 분리
  * 2026.08.23  임도헌   Modified  로그인·SMS 검증·메일 요청·PRIVATE 방송 다중 bucket 제한 추가
+ * 2026.12.12  임도헌   Modified  SMS 발송 IP 제한과 인증번호 검증 bucket 제거
  */
 
 import "server-only";
@@ -24,18 +25,12 @@ import {
   LOGIN_FAILURE_RATE_LIMIT_WINDOW_MS,
   PRIVATE_STREAM_PASSWORD_RATE_LIMIT_MAX,
   PRIVATE_STREAM_PASSWORD_RATE_LIMIT_WINDOW_MS,
-  SMS_SEND_IP_RATE_LIMIT_MAX,
-  SMS_SEND_IP_RATE_LIMIT_WINDOW_MS,
-  SMS_VERIFY_FAILURE_RATE_LIMIT_MAX,
-  SMS_VERIFY_FAILURE_RATE_LIMIT_WINDOW_MS,
 } from "@/features/auth/constants";
 import { getRateLimitSecret } from "@/lib/env";
 
 const SIGNUP_RATE_LIMIT_KIND = "signup-submit-ip";
-const SMS_SEND_RATE_LIMIT_KIND = "sms-send-ip";
 const LOGIN_IP_RATE_LIMIT_KIND = "login-failure-ip";
 const LOGIN_ACCOUNT_RATE_LIMIT_KIND = "login-failure-account";
-const SMS_VERIFY_RATE_LIMIT_KIND = "sms-verify-failure-ip-phone";
 const PRIVATE_STREAM_PASSWORD_RATE_LIMIT_KIND =
   "private-stream-password-failure-ip-broadcast";
 const EMAIL_VERIFY_REQUEST_RATE_LIMIT_KIND = "email-verify-request-ip-email";
@@ -193,28 +188,6 @@ export async function checkAndRecordSignupAttemptByIp(
   );
 }
 
-/**
- * SMS 인증 발송에 대한 IP 기준 rate limit을 확인하고 기록
- *
- * @param {string | null} ip - 요청 IP 후보
- * @param {Date} now - 테스트와 계산 기준 시각
- * @returns {Promise<AuthRateLimitResult>} 허용 여부와 제한 시 남은 대기 시간
- */
-export async function checkAndRecordSmsSendAttemptByIp(
-  ip: string | null,
-  now: Date = new Date()
-): Promise<AuthRateLimitResult> {
-  return checkAndRecordAuthRateLimitEvent(
-    {
-      kind: SMS_SEND_RATE_LIMIT_KIND,
-      key: buildCompositeKey([ip]),
-      limit: SMS_SEND_IP_RATE_LIMIT_MAX,
-      windowMs: SMS_SEND_IP_RATE_LIMIT_WINDOW_MS,
-    },
-    now
-  );
-}
-
 /** 로그인 시 IP와 계정 bucket을 모두 소비한다. 성공 시 별도로 초기화한다. */
 export async function checkAndRecordLoginAttempt(
   ip: string | null,
@@ -254,31 +227,6 @@ export async function clearLoginAttempts(ip: string | null, email: string) {
       buildCompositeKey([email])
     ),
   ]);
-}
-
-/** SMS 인증번호 검증 시 IP와 전화번호를 묶은 bucket을 소비한다. */
-export function checkAndRecordSmsVerifyAttempt(
-  ip: string | null,
-  phone: string,
-  now: Date = new Date()
-) {
-  return checkAndRecordAuthRateLimitEvent(
-    {
-      kind: SMS_VERIFY_RATE_LIMIT_KIND,
-      key: buildCompositeKey([ip, phone]),
-      limit: SMS_VERIFY_FAILURE_RATE_LIMIT_MAX,
-      windowMs: SMS_VERIFY_FAILURE_RATE_LIMIT_WINDOW_MS,
-    },
-    now
-  );
-}
-
-/** SMS 인증 성공 뒤 IP·전화번호 실패 이력을 제거한다. */
-export function clearSmsVerifyAttempts(ip: string | null, phone: string) {
-  return clearAuthRateLimitEvent(
-    SMS_VERIFY_RATE_LIMIT_KIND,
-    buildCompositeKey([ip, phone])
-  );
 }
 
 /** PRIVATE 방송 비밀번호 검증 시 IP와 방송 ID bucket을 소비한다. */
