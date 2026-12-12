@@ -13,6 +13,7 @@
  * 2026.04.03  임도헌   Modified  프로필 정보 조회 액션과 위치 설정 액션 설명 보강
  * 2026.05.16  임도헌   Modified  현재 actions 계층 역할에 맞게 파일 설명 정리
  * 2026.08.23  임도헌   Modified  비밀번호 설정·변경 후 현재 세션 버전 재발급
+ * 2026.12.12  임도헌   Modified  프로필 수정 입력과 스키마 옵션에서 전화번호 제거
  */
 "use server";
 
@@ -63,7 +64,7 @@ export async function editProfileAction(
   }
 
   // 입력 데이터 추출
-  // 이메일/전화번호처럼 즉시 수정하지 않는 필드의 기본값 유지
+  // 이메일처럼 즉시 수정하지 않는 필드의 기본값 유지
   const data = {
     username: formData.get("username"),
     // 이메일은 최초 설정 시에만 변경 가능 (기존 이메일 유지)
@@ -72,15 +73,12 @@ export async function editProfileAction(
     avatarAnimated: formData.get("avatarAnimated") === "true",
     password: formData.get("password"),
     confirmPassword: formData.get("confirmPassword"),
-    // 전화번호는 별도 인증 API로만 변경되므로 현재 값 유지
-    phone: current.phone ?? null,
   };
 
   // 동적 스키마 생성 및 검증
   const schema = profileEditSchema({
     needsEmailSetup: current.needsEmailSetup,
     needsPasswordSetup: current.needsPasswordSetup,
-    hasVerifiedPhone: !!current.phone,
   });
 
   const parsed = schema.safeParse(data);

@@ -24,6 +24,7 @@
  * 2026.04.13  임도헌   Modified  모바일 Lighthouse 대응으로 main 랜드마크와 상단 로고 우선 로드를 적용
  * 2026.04.13  임도헌   Modified  인증 공통 셸로 헤더 구조를 통일해 auth 페이지 간 레이아웃 중복을 제거
  * 2026.08.23  임도헌   Modified  Next.js 16 비동기 요청 API와 route config 호환 반영
+ * 2026.12.12  임도헌   Modified  로그인 안내 문구에 이메일·카카오 로그인 방식 명시
  */
 
 import AuthPageShell from "@/features/auth/components/AuthPageShell";
@@ -52,7 +53,10 @@ export default async function LoginPage(props: {
   const callbackUrl = sanitizeCallbackUrl(raw);
 
   return (
-    <AuthPageShell title="항해 준비" description="이메일로 로그인하세요">
+    <AuthPageShell
+      title="항해 준비"
+      description="이메일 또는 카카오로 로그인하세요"
+    >
       <LoginForm
         callbackUrl={callbackUrl}
         initialErrorMessage={initialErrorMessage}

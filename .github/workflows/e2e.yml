@@ -9,6 +9,7 @@ name: E2E
 # 2026.08.28: Production 로그인 rate limit 검증용 실행별 salt 추가
 # 2026.08.28: Production 병렬 조회를 재현하도록 PrismaPg Pool 크기 명시
 # 2026.08.30: Production 서비스 워커의 실제 offline 문서 fallback 검증 활성화
+# 2026.12.12: Playwright 1.60 미지원 Ubuntu 26.04 전환에 대비해 실행 러너를 ubuntu-24.04로 고정
 
 # develop 통합 PR과 master 릴리즈 PR에서 seed 기반 회귀 확인
 on:
@@ -29,7 +30,7 @@ concurrency:
 jobs:
   playwright:
     name: Playwright Chromium
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     # DB와 public runtime 값은 E2E 환경 재현을 위해 GitHub Secrets로 고정
     env:
@@ -52,9 +53,6 @@ jobs:
       KAKAO_REDIRECT_URI: http://127.0.0.1:3000/kakao/callback
       GITHUB_CLIENT_ID: ci-github-client-id
       GITHUB_CLIENT_SECRET: ci-github-client-secret
-      COOLSMS_API_KEY: ci-coolsms-api-key
-      COOLSMS_API_SECRET: ci-coolsms-api-secret
-      COOLSMS_SENDER_NUMBER: "01000000000"
       RESEND_API_KEY: re_ci_placeholder
       NEXT_PUBLIC_CLOUDFLARE_ACCOUNT_HASH: ${{ secrets.E2E_NEXT_PUBLIC_CLOUDFLARE_ACCOUNT_HASH }}
       NEXT_PUBLIC_CLOUDFLARE_STREAM_DOMAIN: ${{ secrets.E2E_NEXT_PUBLIC_CLOUDFLARE_STREAM_DOMAIN }}

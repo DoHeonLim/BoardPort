@@ -66,3 +66,17 @@ git diff --check
 [Next.js 2026년 8월 보안 릴리스](https://nextjs.org/blog/august-2026-security-release)에서 안내한 두 건의 critical 취약점을 수정하기 위해 Next.js와 `eslint-config-next`를 `16.3.3`으로 맞췄다. `master` 병합 전 전체 품질 게이트와 Preview smoke를 다시 실행한다.
 
 배포 Preview에서는 PWA 설치, 오프라인 fallback, 실제 Web Push 수신·클릭 이동을 한 번 더 smoke test한다.
+
+## 2026-12-12 critical 취약점 대응
+
+`develop` 기준 `npm run audit:production`이 새로 공개된 critical 2건으로 실패해 아래와 같이 갱신했다.
+
+| 패키지                                    | 변경                | 사유                                                                                          |
+| ----------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------- |
+| `next`, `eslint-config-next`              | `16.3.8` → `16.4.6` | `16.0.0` – `16.4.4` 범위의 Image Optimization·`use cache`·Server Actions 관련 critical 취약점 |
+| `cross-spawn` (eslint·Prisma 간접 의존성) | `7.0.6` → `7.1.2`   | `7.0.0` – `7.1.0` 범위의 Windows 명령·인자 주입 취약점                                        |
+
+- Next.js는 기존 정책대로 정확한 버전으로 고정하고, 취약 범위를 벗어나는 가장 작은 마이너 업데이트인 16.4 계열 최신 패치를 선택했다.
+- `cross-spawn`은 상위 패키지의 허용 범위 안에서 lockfile만 갱신했다.
+- 갱신 후 critical은 0건이며, 남은 high 14건과 moderate 4건(brace-expansion, browserslist, deepmerge-ts, effect, fast-uri, glob, minimatch, mysql2, postcss-selector-parser, source-map-js, zod 등)은 Serwist·Prisma·빌드 도구 경로에 있어 별도 검토한다.
+- `npm audit fix --force`가 제안하는 `next@16.5.1`, `zod@4` 업그레이드는 범위 밖 변경이라 적용하지 않는다.

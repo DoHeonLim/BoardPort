@@ -1,6 +1,6 @@
 /**
  * File Name : features/auth/service/token.ts
- * Description : 인증 토큰 생성 서비스 (Email & SMS) - 중복 체크 포함
+ * Description : 인증 토큰 생성 서비스 (Email) - 중복 체크 포함
  * Author : 임도헌
  *
  * History
@@ -16,6 +16,7 @@
  * 2026.01.30  임도헌   Merged    features/auth/utils/tokenGenerator.ts (SMS) 통합
  * 2026.03.07  임도헌   Modified  SMS 토큰 생성 범위를 이메일 토큰과 동일한 6자리 전체 범위로 정정
  * 2026.04.02  임도헌   Modified  SMS 토큰 생성 함수 JSDoc 보강
+ * 2026.12.12  임도헌   Modified  SMS 인증 토큰 생성 함수 제거
  */
 
 import "server-only";
@@ -42,21 +43,4 @@ export async function handleGetToken(): Promise<string> {
   // 3. 중복 시 재귀 호출, 아니면 반환
   if (exists) return handleGetToken();
   return token;
-}
-
-/**
- * 6자리 숫자 SMS 인증 토큰 생성
- * SMSToken 테이블에서 중복 여부를 확인하고, 중복 시 재귀적으로 다시 생성
- *
- * @returns {Promise<string>} 6자리 유니크 SMS 토큰 문자열
- */
-export async function generateUniqueSmsToken(): Promise<string> {
-  const token = crypto.randomInt(100000, 1000000).toString();
-
-  const exists = await db.sMSToken.findUnique({
-    where: { token },
-    select: { id: true },
-  });
-
-  return exists ? generateUniqueSmsToken() : token;
 }
