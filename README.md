@@ -47,7 +47,7 @@ BoardPort는 범용 중고거래 서비스에서 분리되기 쉬운 **상품 �
 
 BoardPort의 주요 도메인과 사용자 흐름을 한 번에 확인할 수 있는 전체 데모입니다.
 
-<video src="https://github.com/user-attachments/assets/ca062392-83cf-47c9-8903-70a098b19f41" controls muted playsinline width="100%"></video>
+<video src="https://github.com/user-attachments/assets/ddcb0fcc-6d1c-496e-8c92-5da57a14d077" controls muted playsinline width="100%"></video>
 
 ## Feature Flow
 
@@ -74,49 +74,49 @@ BoardPort의 주요 도메인과 사용자 흐름을 한 번에 확인할 수 �
 
 회원가입 이후 온보딩과 초기 프로필 진입까지 이어지는 첫 사용 흐름입니다.
 
-<video src="https://github.com/user-attachments/assets/383eda82-e658-44d1-8951-4cfbf5d5fe7a" controls muted playsinline width="100%"></video>
+<video src="https://github.com/user-attachments/assets/49d2c6a7-8fc3-4758-9f7d-03b9049cb018" controls muted playsinline width="100%"></video>
 
 ### Marketplace Discovery
 
 지역 변경, 검색, 분류, 상세 필터, 키워드 알림 등록까지 이어지는 상품 탐색 흐름입니다.
 
-<video src="https://github.com/user-attachments/assets/ac806637-ee7d-4a19-8ae7-87172ce7a744" controls muted playsinline width="100%"></video>
+<video src="https://github.com/user-attachments/assets/9e1d1d47-9dbd-45bc-9aa6-7d23bc849b13" controls muted playsinline width="100%"></video>
 
 ### Product Trade
 
 상품 상세에서 도감 정보와 이미지 확대를 확인한 뒤, 채팅과 약속 조율로 이어지는 거래 흐름입니다.
 
-<video src="https://github.com/user-attachments/assets/aa37595e-ae46-4cad-a8bc-56a12e4bb417" controls muted playsinline width="100%"></video>
+<video src="https://github.com/user-attachments/assets/3422534c-a107-44fc-b559-039485e4723d" controls muted playsinline width="100%"></video>
 
 ### Chat & Appointment
 
 상품 기반 채팅에서 이미지 첨부, 직거래 약속 제안, 상대방 수락까지 이어지는 거래 조율 흐름입니다.
 
-<video src="https://github.com/user-attachments/assets/fdf8b9ce-c013-438d-9d5f-68a6b2bdbf19" controls muted playsinline width="100%"></video>
+<video src="https://github.com/user-attachments/assets/37217756-b530-45bc-8108-1661a018b671" controls muted playsinline width="100%"></video>
 
 ### Live & VOD
 
 프로필 방송국에서 라이브로 진입해 채팅과 공지를 확인하고, VOD 목록까지 이어지는 방송 흐름입니다.
 
-<video src="https://github.com/user-attachments/assets/7c72c5ce-9e0e-4a1e-9cfd-5289557abca3" controls muted playsinline width="100%"></video>
+<video src="https://github.com/user-attachments/assets/a3e51994-2f59-49d4-8cb3-19e0cc5b6847" controls muted playsinline width="100%"></video>
 
 ### BoardGame Catalog
 
 보드게임 도감 검색과 상세 정보, 관련 상품/게시글/방송 연결 흐름입니다.
 
-<video src="https://github.com/user-attachments/assets/3ac2f8ce-146c-4fc2-a3af-33236cb3b9e7" controls muted playsinline width="100%"></video>
+<video src="https://github.com/user-attachments/assets/402509bd-e641-4a32-b46d-327374169817" controls muted playsinline width="100%"></video>
 
 ### Profile Activity
 
 프로필에서 찜, 판매/구매 내역, 후기, 뱃지, 방송 활동을 확인하는 사용자 활동 허브입니다.
 
-<video src="https://github.com/user-attachments/assets/90b3c5dd-934c-428b-9bc9-94f44de3731c" controls muted playsinline width="100%"></video>
+<video src="https://github.com/user-attachments/assets/66cd501f-eaca-4c31-b103-706ce4feeadb" controls muted playsinline width="100%"></video>
 
 ### Admin Console
 
 신고 처리, 제재, 감사 로그까지 이어지는 관리자 운영 흐름입니다.
 
-<video src="https://github.com/user-attachments/assets/06ae878a-5123-42d4-ab05-181cdfcf1971" controls muted playsinline width="100%"></video>
+<video src="https://github.com/user-attachments/assets/38b73069-75fb-482d-abd9-be43edfd0c41" controls muted playsinline width="100%"></video>
 
 </details>
 
