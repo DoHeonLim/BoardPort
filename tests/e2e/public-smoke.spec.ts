@@ -37,6 +37,9 @@ test.describe("public smoke", () => {
     await expect(
       page.getByRole("heading", { name: "항해 준비" })
     ).toBeVisible();
+    await expect(
+      page.getByText("이메일 또는 카카오로 로그인하세요")
+    ).toBeVisible();
     await expect(page.getByPlaceholder("이메일 주소")).toBeVisible();
     await expect(page.getByPlaceholder("비밀번호")).toBeVisible();
 
@@ -70,6 +73,12 @@ test.describe("public smoke", () => {
     await expect(page).toHaveURL(/\/login\?callbackUrl=%2Fchats$/);
 
     await page.goto("/create-account");
+    await expect(
+      page.getByRole("link", { name: "카카오로 계속하기" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "SMS로 계속하기" })
+    ).toHaveCount(0);
     await expect(
       page.getByRole("link", { name: "항해 시작하기" })
     ).toHaveAttribute("href", "/login");
